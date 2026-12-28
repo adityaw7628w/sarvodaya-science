@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarvodya Science Academy — Known for Excellence</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --primary: #1e3a8a; --accent: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+    body { background: var(--bg); color: var(--text); letter-spacing: -0.01em; }
+
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%); color: white; padding: 18px 20px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18); }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .logo-wrap { width: 62px; height: 62px; border-radius: 14px; background: white; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+    .tagline-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 12px; border-radius: 20px; background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.15)); border: 1px solid rgba(251, 191, 36, 0.65); color: #fde68a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .streak-pill { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; padding: 7px 14px; border-radius: 20px; font-weight: 700; font-size: 0.88rem; }
+    .name-btn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: white; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+
+    .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+
+    /* Live CBSE Board Countdown Banner */
+    .countdown-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1d4ed8 100%);
+      color: white;
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+    .cd-left h3 { font-size: 1.05rem; color: #fde68a; display: flex; align-items: center; gap: 8px; }
+    .cd-left p { font-size: 0.82rem; color: #dbeafe; margin-top: 3px; }
+    .cd-boxes { display: flex; gap: 10px; }
+    .cd-unit { background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.25); padding: 8px 12px; border-radius: 10px; text-align: center; min-width: 60px; }
+    .cd-unit strong { display: block; font-size: 1.3rem; font-family: 'Poppins', sans-serif; color: #ffffff; line-height: 1.1; }
+    .cd-unit span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px; color: #bfdbfe; font-weight: 700; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-card { background: var(--card); padding: 16px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--accent); }
+    .stat-card h4 { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-card .val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; font-family: 'Poppins', sans-serif; }
+
+    .analysis-box { background: var(--card); padding: 16px 18px; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .week-days { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; }
+    .day-box { flex: 1; text-align: center; padding: 9px 2px; border-radius: 8px; background: #e2e8f0; font-size: 0.78rem; font-weight: 700; color: #475569; }
+    .day-box.active { background: #16a34a; color: white; }
+
+    .breadcrumb { background: var(--card); padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid #e2e8f0; font-size: 0.92rem; }
+    .crumb-link { color: var(--accent); cursor: pointer; text-decoration: underline; }
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+    .folder-card { background: var(--card); padding: 16px; border-radius: 14px; cursor: pointer; border: 1px solid #e2e8f0; transition: 0.2s; display: flex; align-items: center; gap: 14px; }
+    .folder-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(37,99,235,0.14); }
+    .sub-img-box { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 1.65rem; color: white; }
+    .folder-card h3 { font-size: 0.98rem; color: #0f172a; font-weight: 700; line-height: 1.35; }
+    .folder-card small { color: var(--muted); font-size: 0.78rem; display: block; margin-top: 3px; }
+
+    .chapter-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .sec-tab { flex: 1; min-width: 140px; padding: 12px; border: 2px solid #cbd5e1; background: white; border-radius: 10px; font-weight: 700; cursor: pointer; text-align: center; font-size: 0.92rem; transition: 0.2s; }
+    .sec-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .mcq-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .type-card { background: white; padding: 18px; border-radius: 12px; border: 2px solid #e2e8f0; cursor: pointer; transition: 0.2s; text-align: center; }
+    .type-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .type-card.selected { border-color: var(--primary); background: #eff6ff; }
+    .type-card .t-icon { font-size: 2rem; margin-bottom: 6px; }
+    .type-card h4 { font-size: 0.98rem; color: #0f172a; margin-bottom: 4px; }
+    .type-card p { font-size: 0.8rem; color: var(--muted); }
+
+    .material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .mat-card { background: var(--card); padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin: 12px 0; background: #000; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .btn-pdf { display: block; text-align: center; background: #16a34a; color: white; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 10px; }
+    .btn-print { background: #1e3a8a; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+
+    .quiz-box { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .score-banner { background: #eff6ff; border: 1px solid #93c5fd; padding: 14px; border-radius: 10px; margin-bottom: 18px; font-weight: 700; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .q-item { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+    .q-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #e0e7ff; color: #1e3a8a; margin-bottom: 6px; text-transform: uppercase; }
+    .q-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; line-height: 1.5; }
+    .opt-btn { display: block; width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 0.93rem; font-weight: 500; transition: 0.15s; }
+    .opt-btn:hover { background: #e2e8f0; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .ai-sol-box { margin-top: 10px; background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; color: #1e293b; display: none; line-height: 1.5; }
+    .ai-sol-box.wrong-sol { background: #fef2f2; border-left-color: #dc2626; }
+    .ai-sol-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+    .submit-test-btn { width: 100%; padding: 14px; background: #1e3a8a; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .result-card { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #2563eb; padding: 22px; border-radius: 14px; margin-top: 20px; display: none; }
+    .result-card h3 { color: #1e3a8a; font-size: 1.3rem; margin-bottom: 12px; }
+    .res-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .res-metric { background: white; padding: 12px; border-radius: 10px; text-align: center; }
+    .res-metric span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .res-metric strong { font-size: 1.3rem; color: #0f172a; }
+    .ai-remark { background: white; padding: 14px; border-radius: 10px; font-size: 0.93rem; border-left: 4px solid #f59e0b; line-height: 1.5; }
+
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+    @media print {
+      header, .countdown-banner, .stats-grid, .analysis-box, .breadcrumb, .chapter-tabs, .no-print, footer { display: none !important; }
+      body { background: white; }
+      .mat-card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="logo-wrap" id="logoContainer">
+          <img src="logo.png" alt="Sarvodya Science Academy Logo" onerror="this.style.display='none'; document.getElementById('fallbackSvg').style.display='block';" />
+          <svg id="fallbackSvg" style="display:none;" viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://w3.org">
+            <circle cx="32" cy="32" r="28" fill="#1e3a8a"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(-30 32 32)" stroke="#60a5fa" stroke-width="2.5"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(30 32 32)" stroke="#93c5fd" stroke-width="2.5"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(90 32 32)" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Sarvodya Science Academy</h1>
+          <div class="tagline-pill">✨ Known for Excellence</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="name-btn" onclick="changeStudentName()" id="studentNameBtn">👤 Student</button>
+        <span class="streak-pill" id="navStreak">🔥 0 Day Streak</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Live CBSE Board Exam Countdown -->
+    <div class="countdown-banner">
+      <div class="cd-left">
+        <h3>⏳ CBSE Board Exam Live Countdown</h3>
+        <p>Target: 15 February 2027 • Har ek din aur har ek MCQ count hota hai!</p>
+      </div>
+      <div class="cd-boxes">
+        <div class="cd-unit"><strong id="cdDays">00</strong><span>Days</span></div>
+        <div class="cd-unit"><strong id="cdHours">00</strong><span>Hours</span></div>
+        <div class="cd-unit"><strong id="cdMins">00</strong><span>Mins</span></div>
+        <div class="cd-unit"><strong id="cdSecs">00</strong><span>Secs</span></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><h4>Daily Streak</h4><div class="val" id="statStreak">0 Days 🔥</div></div>
+      <div class="stat-card" style="border-left-color: #16a34a;"><h4>Activities Done</h4><div class="val" id="statCompleted">0</div></div>
+      <div class="stat-card" style="border-left-color: #f59e0b;"><h4>Today's Status</h4><div class="val" id="statToday" style="font-size: 1.15rem; margin-top: 6px;">Pending ⏳</div></div>
+    </div>
+
+    <div class="analysis-box">
+      <strong>📊 Last 7 Days Consistency Analysis</strong>
+      <div class="week-days" id="weekTracker"></div>
+    </div>
+
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div id="contentArea"></div>
+  </div>
+
+  <footer>© 2026 <strong>Sarvodya Science Academy</strong> • Known for Excellence</footer>
+
+  <script>
+    window.CHAPTER_BANK = {};
+
+    // Live CBSE Board Exam Countdown Timer (Target: Feb 15, 2027 10:30 AM IST)
+    const BOARD_EXAM_DATE = new Date("2027-02-15T10:30:00+05:30").getTime();
+    function updateBoardCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, BOARD_EXAM_DATE - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cdDays").innerText = String(d).padStart(2, "0");
+      document.getElementById("cdHours").innerText = String(h).padStart(2, "0");
+      document.getElementById("cdMins").innerText = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").innerText = String(s).padStart(2, "0");
+    }
+    setInterval(updateBoardCountdown, 1000);
+    updateBoardCountdown();
+
+    // Custom Subject Illustrations
+    const subjectVisuals = {
+      "Science": `
+        <div class="sub-img-box" style="background: linear-gradient(135deg, #0284c7, #1e3a8a);">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://w3.org">
+            <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-30 32 32)" stroke="#7dd3fc" stroke-width="3"/>
+            <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(30 32 32)" stroke="#bae6fd" stroke-width="3"/>
+            <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(90 32 32)" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="32" cy="32" r="5.5" fill="#fbbf24"/>
+          </svg>
+        </div>`,
+      "Social Science": `
+        <div class="sub-img-box" style="background: linear-gradient(135deg, #059669, #065f46);">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://w3.org">
+            <circle cx="32" cy="30" r="18" fill="#34d399" stroke="#ecfdf5" stroke-width="2.5"/>
+            <path d="M22 22 C26 25, 29 20, 34 23 C38 26, 36 32, 41 34 C44 35, 42 41, 36 42 C30 43, 25 38, 22 33 Z" fill="#065f46"/>
+            <path d="M18 52 H46 M32 48 V52" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>`,
+      "Mathematics": `
+        <div class="sub-img-box" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://w3.org">
+            <polygon points="14,48 32,14 50,48" stroke="#ddd6fe" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+            <text x="23" y="43" fill="#fde047" font-family="Georgia, serif" font-weight="bold" font-size="22">π</text>
+          </svg>
+        </div>`
+    };
+
+    // Automatic Chapter-Topic Visual Badge Generator (No generic folder icon!)
+    function getChapterVisual(chapName) {
+      const t = chapName.toLowerCase();
+      let icon = "🔬";
+      let grad = "linear-gradient(135deg, #2563eb, #1e3a8a)";
+
+      if (t.includes("chemical") || t.includes("matter") || t.includes("atoms") || t.includes("combustion")) {
+        icon = "⚗️"; grad = "linear-gradient(135deg, #0284c7, #1e3a8a)";
+      } else if (t.includes("acid") || t.includes("base") || t.includes("salt") || t.includes("pure")) {
+        icon = "🧪"; grad = "linear-gradient(135deg, #db2777, #831843)";
+      } else if (t.includes("metal") || t.includes("coal") || t.includes("structure of the atom")) {
+        icon = "⚙️"; grad = "linear-gradient(135deg, #475569, #0f172a)";
+      } else if (t.includes("carbon")) {
+        icon = "💎"; grad = "linear-gradient(135deg, #0d9488, #115e59)";
+      } else if (t.includes("life") || t.includes("tissues") || t.includes("crop") || t.includes("food") || t.includes("microorganisms")) {
+        icon = "🫀"; grad = "linear-gradient(135deg, #dc2626, #7f1d1d)";
+      } else if (t.includes("control") || t.includes("coordination")) {
+        icon = "🧠"; grad = "linear-gradient(135deg, #9333ea, #581c87)";
+      } else if (t.includes("reproduce") || t.includes("reproduction") || t.includes("adolescence")) {
+        icon = "🌸"; grad = "linear-gradient(135deg, #e11d48, #881337)";
+      } else if (t.includes("heredity")) {
+        icon = "🧬"; grad = "linear-gradient(135deg, #4f46e5, #312e81)";
+      } else if (t.includes("light")) {
+        icon = "🔦"; grad = "linear-gradient(135deg, #d97706, #78350f)";
+      } else if (t.includes("eye") || t.includes("colourful")) {
+        icon = "👁️"; grad = "linear-gradient(135deg, #0891b2, #164e63)";
+      } else if (t.includes("electricity") || t.includes("electric")) {
+        icon = "⚡"; grad = "linear-gradient(135deg, #eab308, #a16207)";
+      } else if (t.includes("magnetic")) {
+        icon = "🧲"; grad = "linear-gradient(135deg, #ef4444, #991b1b)";
+      } else if (t.includes("environment") || t.includes("conservation") || t.includes("resources")) {
+        icon = "🌍"; grad = "linear-gradient(135deg, #16a34a, #14532d)";
+      } else if (t.includes("motion") || t.includes("force") || t.includes("gravitation") || t.includes("work") || t.includes("friction")) {
+        icon = "🚀"; grad = "linear-gradient(135deg, #2563eb, #1e40af)";
+      } else if (t.includes("sound")) {
+        icon = "🔊"; grad = "linear-gradient(135deg, #7c3aed, #4c1d95)";
+      } else if (t.includes("history") || t.includes("nationalism") || t.includes("revolution")) {
+        icon = "🏛️"; grad = "linear-gradient(135deg, #b45309, #78350f)";
+      } else if (t.includes("geography")) {
+        icon = "🗺️"; grad = "linear-gradient(135deg, #059669, #064e3b)";
+      } else if (t.includes("civics") || t.includes("power")) {
+        icon = "⚖️"; grad = "linear-gradient(135deg, #0369a1, #0c4a6e)";
+      } else if (t.includes("economics") || t.includes("development")) {
+        icon = "📈"; grad = "linear-gradient(135deg, #15803d, #14532d)";
+      } else if (t.includes("triangle") || t.includes("trigonometry") || t.includes("coordinate")) {
+        icon = "📐"; grad = "linear-gradient(135deg, #6d28d9, #4c1d95)";
+      } else if (t.includes("number") || t.includes("polynomial") || t.includes("equation") || t.includes("progression")) {
+        icon = "🔢"; grad = "linear-gradient(135deg, #4338ca, #1e1b4b)";
+      }
+
+      return `<div class="sub-img-box" style="background: ${grad};">${icon}</div>`;
+    }
+
+    const syllabusData = {
+      "Class 10": {
+        "Science": [
+          "1. Chemical Reactions and Equations",
+          "2. Acids, Bases and Salts",
+          "3. Metals and Non-metals",
+          "4. Carbon and its Compounds",
+          "5. Life Processes",
+          "6. Control and Coordination",
+          "7. How do Organisms Reproduce?",
+          "8. Heredity",
+          "9. Light – Reflection and Refraction",
+          "10. The Human Eye and the Colourful World",
+          "11. Electricity",
+          "12. Magnetic Effects of Electric Current",
+          "13. Our Environment"
+        ],
+        "Social Science": [
+          "History 1: The Rise of Nationalism in Europe",
+          "History 2: Nationalism in India",
+          "Geography 1: Resources and Development",
+          "Civics 1: Power Sharing",
+          "Economics 1: Development"
+        ],
+        "Mathematics": [
+          "1. Real Numbers",
+          "2. Polynomials",
+          "3. Pair of Linear Equations in Two Variables",
+          "4. Quadratic Equations",
+          "5. Arithmetic Progressions",
+          "6. Triangles",
+          "7. Coordinate Geometry",
+          "8. Introduction to Trigonometry"
+        ]
+      },
+      "Class 9": {
+        "Science": [
+          "1. Matter in Our Surroundings",
+          "2. Is Matter Around Us Pure?",
+          "3. Atoms and Molecules",
+          "4. Structure of the Atom",
+          "5. The Fundamental Unit of Life",
+          "6. Tissues",
+          "7. Motion",
+          "8. Force and Laws of Motion",
+          "9. Gravitation",
+          "10. Work and Energy",
+          "11. Sound",
+          "12. Improvement in Food Resources"
+        ],
+        "Social Science": ["History 1: The French Revolution", "Geography 1: India – Size and Location"],
+        "Mathematics": ["1. Number Systems", "2. Polynomials", "3. Coordinate Geometry"]
+      },
+      "Class 8": {
+        "Science": [
+          "1. Crop Production and Management",
+          "2. Microorganisms: Friend and Foe",
+          "3. Coal and Petroleum",
+          "4. Combustion and Flame",
+          "5. Conservation of Plants and Animals",
+          "6. Reproduction in Animals",
+          "7. Reaching the Age of Adolescence",
+          "8. Force and Pressure",
+          "9. Friction",
+          "10. Sound",
+          "11. Chemical Effects of Electric Current",
+          "12. Some Natural Phenomena",
+          "13. Light"
+        ],
+        "Social Science": ["History 1: How, When and Where", "Geography 1: Resources"],
+        "Mathematics": ["1. Rational Numbers", "2. Linear Equations in One Variable"]
+      }
+    };
+
+    function getChapterFileName(cls, sub, chap) {
+      const clsCode = cls === "Class 10" ? "c10" : (cls === "Class 9" ? "c9" : "c8");
+      const subCode = sub === "Science" ? "sci" : (sub === "Mathematics" ? "math" : "sst");
+      const chapNum = chap.split(".")[0].trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+      return `${clsCode}-${subCode}-ch${chapNum}.js`;
+    }
+
+    const defaultSampleMCQs = [
+      { type: "normal", q: "Sample Question: Which statement best describes this NCERT chapter concept?", options: ["Option A", "Option B (Correct)", "Option C", "Option D"], ans: 1, sol: "Option B matches the NCERT textbook definition." },
+      { type: "assertion", q: "Assertion (A): NCERT activities are vital for CBSE exams.\nReason (R): Competency questions are directly based on NCERT observations.", options: ["Both A and R are true and R explains A", "Both true but R does not explain A", "A is true, R is false", "A is false, R is true"], ans: 0, sol: "Both statements are true and logically connected." }
+    ];
+
+    const STORAGE_KEY = "sarvodya_perchap_v1";
+    let userData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || { name: "Student", streak: 0, lastActiveDate: "", activeDates: [], completedItems: [] };
+    let nav = { cls: null, sub: null, chap: null, activeTab: "videos", mcqFilter: "all" };
+    let quizScore = 0;
+    let answeredMap = {};
+    const loadedScripts = new Set();
+
+    function loadChapterScript(cls, sub, chap, callback) {
+      const fileName = getChapterFileName(cls, sub, chap);
+      if (loadedScripts.has(fileName)) {
+        callback();
+        return;
+      }
+      document.getElementById("contentArea").innerHTML = `<div class="mat-card"><p>⏳ Loading ${chap}...</p></div>`;
+      const script = document.createElement("script");
+      script.src = fileName;
+      script.onload = () => {
+        loadedScripts.add(fileName);
+        callback();
+      };
+      script.onerror = () => {
+        loadedScripts.add(fileName);
+        callback();
+      };
+      document.body.appendChild(script);
+    }
+
+    function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify(userData)); }
+    function getTodayStr() { return new Date().toLocaleDateString("en-CA"); }
+    function getYesterdayStr() { return new Date(Date.now() - 86400000).toLocaleDateString("en-CA"); }
+
+    // Automatically validate streak every time site opens
+    function validateDailyStreak() {
+      const today = getTodayStr();
+      const yesterday = getYesterdayStr();
+      if (userData.lastActiveDate && userData.lastActiveDate !== today && userData.lastActiveDate !== yesterday) {
+        userData.streak = 0;
+        saveProgress();
+      }
+    }
+
+    function recordActivity(tag) {
+      const today = getTodayStr();
+      const yesterday = getYesterdayStr();
+      if (userData.lastActiveDate !== today) {
+        userData.streak = (userData.lastActiveDate === yesterday) ? userData.streak + 1 : 1;
+        userData.lastActiveDate = today;
+        if (!userData.activeDates.includes(today)) userData.activeDates.push(today);
+      }
+      if (tag && !userData.completedItems.includes(tag)) userData.completedItems.push(tag);
+      saveProgress();
+      updateDashboardUI();
+    }
+
+    window.changeStudentName = () => {
+      const n = prompt("Apna naam likhein:", userData.name);
+      if (n && n.trim()) { userData.name = n.trim(); saveProgress(); updateDashboardUI(); }
+    };
+
+    function updateDashboardUI() {
+      validateDailyStreak();
+      const today = getTodayStr();
+      document.getElementById("studentNameBtn").innerText = "👤 " + userData.name;
+      document.getElementById("navStreak").innerText = "🔥 " + userData.streak + " Day Streak";
+      document.getElementById("statStreak").innerText = userData.streak + " Days 🔥";
+      document.getElementById("statCompleted").innerText = userData.completedItems.length;
+      document.getElementById("statToday").innerText = userData.lastActiveDate === today ? "Done Today ✅" : "Pending ⏳";
+
+      const weekDiv = document.getElementById("weekTracker");
+      weekDiv.innerHTML = "";
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000);
+        const dateStr = d.toLocaleDateString("en-CA");
+        const dayName = d.toLocaleDateString("en-US", { weekday: "short" });
+        const isDone = userData.activeDates.includes(dateStr);
+        weekDiv.innerHTML += `<div class="day-box ${isDone ? 'active' : ''}">${dayName}<br>${isDone ? '✓' : '•'}</div>`;
+      }
+    }
+
+    window.resetNav = (lvl) => {
+      if (lvl === 0) nav = { cls: null, sub: null, chap: null, activeTab: "videos", mcqFilter: "all" };
+      if (lvl === 1) nav = { ...nav, sub: null, chap: null, activeTab: "videos", mcqFilter: "all" };
+      if (lvl === 2) nav = { ...nav, chap: null, activeTab: "videos", mcqFilter: "all" };
+      renderView();
+    };
+    window.pickClass = (c) => { nav.cls = c; renderView(); };
+    window.pickSub = (s) => { nav.sub = s; renderView(); };
+    window.pickChap = (ch) => {
+      nav.chap = ch;
+      nav.activeTab = "videos";
+      nav.mcqFilter = "all";
+      quizScore = 0;
+      answeredMap = {};
+      loadChapterScript(nav.cls, nav.sub, ch, () => renderView());
+    };
+    window.switchTab = (t) => { nav.activeTab = t; renderView(); };
+    window.setMcqFilter = (f) => { nav.mcqFilter = f; quizScore = 0; answeredMap = {}; renderView(); };
+
+    window.checkMCQ = (qIdx, optIdx, correctIdx, btn) => {
+      if (answeredMap[qIdx] !== undefined) return;
+      answeredMap[qIdx] = optIdx;
+
+      const parent = btn.parentElement;
+      const allBtns = parent.querySelectorAll(".opt-btn");
+      allBtns[correctIdx].classList.add("correct");
+
+      const solBox = document.getElementById("sol_" + qIdx);
+      solBox.style.display = "block";
+
+      if (optIdx === correctIdx) {
+        quizScore++;
+      } else {
+        btn.classList.add("wrong");
+        solBox.classList.add("wrong-sol");
+      }
+
+      document.getElementById("liveScore").innerText = quizScore;
+      recordActivity(nav.chap + "_mcq");
+    };
+
+    window.showFinalAnalysis = (totalQs) => {
+      const attempted = Object.keys(answeredMap).length;
+      if (attempted === 0) {
+        alert("Pehle kam se kam 1 question attempt karein!");
+        return;
+      }
+      const wrong = attempted - quizScore;
+      const accuracy = Math.round((quizScore / totalQs) * 100);
+      let remark = "";
+
+      if (accuracy >= 80) {
+        remark = "🌟 Excellent Performance! Aapke concepts bilkul clear hain. Ab agle chapter par badhein.";
+      } else if (accuracy >= 50) {
+        remark = "👍 Good Effort! Lekin kuch NCERT lines aur Assertion-Reason mein confusion hai. Galat hue questions ke solutions ek baar zaroor padhein.";
+      } else {
+        remark = "⚠️ Revision Needed! Pehle is chapter ke Short Notes aur Video Lecture ko dhyan se dekhein, phir dobara test dein.";
+      }
+
+      const resCard = document.getElementById("finalResultCard");
+      resCard.style.display = "block";
+      resCard.innerHTML = `
+        <h3>📊 Test Score & Performance Analysis</h3>
+        <div class="res-metrics">
+          <div class="res-metric"><span>Total Score</span><strong>${quizScore} / ${totalQs}</strong></div>
+          <div class="res-metric"><span>Correct</span><strong style="color:#16a34a;">${quizScore} ✅</strong></div>
+          <div class="res-metric"><span>Wrong</span><strong style="color:#dc2626;">${wrong} ❌</strong></div>
+          <div class="res-metric"><span>Accuracy</span><strong>${accuracy}%</strong></div>
+        </div>
+        <div class="ai-remark"><strong>👨‍🏫 Rahul Bhaiya's Feedback:</strong> ${remark}</div>
+      `;
+      resCard.scrollIntoView({ behavior: "smooth" });
+    };
+
+    function renderView() {
+      const bc = document.getElementById("breadcrumb");
+      const area = document.getElementById("contentArea");
+      let bcHTML = `<span class="crumb-link" onclick="resetNav(0)">All Classes</span>`;
+      if (nav.cls) bcHTML += ` / <span class="crumb-link" onclick="resetNav(1)">${nav.cls}</span>`;
+      if (nav.sub) bcHTML += ` / <span class="crumb-link" onclick="resetNav(2)">${nav.sub}</span>`;
+      if (nav.chap) bcHTML += ` / <span>${nav.chap}</span>`;
+      bc.innerHTML = bcHTML;
+
+      if (!nav.cls) {
+        area.innerHTML = `<div class="folder-grid">` + Object.keys(syllabusData).map(c => `
+          <div class="folder-card" onclick="pickClass('${c}')">
+            <div class="sub-img-box" style="background: linear-gradient(135deg, #1e3a8a, #2563eb);">🎓</div>
+            <div><h3>${c}</h3><small>Science • Social Science • Maths</small></div>
+          </div>`).join("") + `</div>`;
+        return;
+      }
+
+      if (!nav.sub) {
+        const subs = syllabusData[nav.cls];
+        area.innerHTML = `<div class="folder-grid">` + Object.keys(subs).map(s => `
+          <div class="folder-card" onclick="pickSub('${s}')">
+            ${subjectVisuals[s] || `<div class="sub-img-box" style="background:#2563eb;">🎯</div>`}
+            <div><h3>${s}</h3><small>${subs[s].length} Chapters</small></div>
+          </div>`).join("") + `</div>`;
+        return;
+      }
+
+      if (!nav.chap) {
+        const chaps = syllabusData[nav.cls][nav.sub];
+        area.innerHTML = `<div class="folder-grid">` + chaps.map(ch => `
+          <div class="folder-card" onclick="pickChap(\`${ch}\`)">
+            ${getChapterVisual(ch)}
+            <div><h3>${ch}</h3><small>1. Video • 2. MCQ • 3. Notes</small></div>
+          </div>`).join("") + `</div>`;
+        return;
+      }
+
+      const fullKey = `${nav.cls}_${nav.sub}_${nav.chap}`;
+      const res = window.CHAPTER_BANK[fullKey] || { videos: [], notes: [], mcqs: defaultSampleMCQs };
+
+      let html = `
+        <div class="chapter-tabs">
+          <button class="sec-tab ${nav.activeTab === 'videos' ? 'active' : ''}" onclick="switchTab('videos')">1. 🎥 Video Lectures</button>
+          <button class="sec-tab ${nav.activeTab === 'mcq' ? 'active' : ''}" onclick="switchTab('mcq')">2. 📝 MCQ Practice (${res.mcqs.length})</button>
+          <button class="sec-tab ${nav.activeTab === 'notes' ? 'active' : ''}" onclick="switchTab('notes')">3. 📄 Short Notes & PDF</button>
+        </div>
+      `;
+
+      if (nav.activeTab === "videos") {
+        if (res.videos.length === 0) {
+          html += `<div class="mat-card"><p>Is chapter ke AI Video Lectures jald upload honge.</p></div>`;
+        } else {
+          html += `<div class="material-grid">` + res.videos.map(v => `
+            <div class="mat-card">
+              <h3>${v.title}</h3>
+              ${v.yt ? `<div class="video-wrap"><iframe src="https://youtube.com{v.yt}" allowfullscreen></iframe></div>` : ""}
+              <button class="btn-pdf" style="width:100%;border:none;cursor:pointer;" onclick="recordActivity('${fullKey}_vid')">Mark Lecture Watched ✅</button>
+            </div>`).join("") + `</div>`;
+        }
+      } else if (nav.activeTab === "mcq") {
+        const normalCount = res.mcqs.filter(m => m.type === "normal").length;
+        const arCount = res.mcqs.filter(m => m.type === "assertion").length;
+        const caseCount = res.mcqs.filter(m => m.type === "case").length;
+
+        const filteredQs = nav.mcqFilter === "all"
+          ? res.mcqs
+          : res.mcqs.filter(m => m.type === nav.mcqFilter);
+
+        html += `
+          <div class="mcq-type-grid">
+            <div class="type-card ${nav.mcqFilter === 'all' ? 'selected' : ''}" onclick="setMcqFilter('all')">
+              <div class="t-icon">📚</div>
+              <h4>All Mixed Questions (${res.mcqs.length})</h4>
+              <p>Complete chapter board practice</p>
+            </div>
+            <div class="type-card ${nav.mcqFilter === 'normal' ? 'selected' : ''}" onclick="setMcqFilter('normal')">
+              <div class="t-icon">🎯</div>
+              <h4>Concept & NCERT MCQs (${normalCount})</h4>
+              <p>Direct & analytical 1-mark questions</p>
+            </div>
+            <div class="type-card ${nav.mcqFilter === 'assertion' ? 'selected' : ''}" onclick="setMcqFilter('assertion')">
+              <div class="t-icon">⚖️</div>
+              <h4>Assertion & Reason (${arCount})</h4>
+              <p>CBSE logic & statement verification</p>
+            </div>
+            <div class="type-card ${nav.mcqFilter === 'case' ? 'selected' : ''}" onclick="setMcqFilter('case')">
+              <div class="t-icon">🔬</div>
+              <h4>Case-Based / Competency (${caseCount})</h4>
+              <p>Activity & paragraph based questions</p>
+            </div>
+          </div>
+
+          <div class="quiz-box">
+            <div class="score-banner">
+              <span>Practicing: <strong>${nav.mcqFilter.toUpperCase()}</strong></span>
+              <span>Live Score: <span id="liveScore">${quizScore}</span> / ${filteredQs.length}</span>
+            </div>
+            ${filteredQs.length === 0 ? `<p>Is category ke questions jald add kiye jayenge.</p>` : filteredQs.map((m, idx) => {
+              const badgeLabel = m.type === "assertion" ? "Assertion & Reason" : (m.type === "case" ? "Case-Based / Competency" : "NCERT Concept MCQ");
+              return `
+                <div class="q-item">
+                  <span class="q-badge">${badgeLabel}</span>
+                  <div class="q-title" style="white-space: pre-line;">Q${idx + 1}. ${m.q}</div>
+                  ${m.options.map((opt, oIdx) => `<button class="opt-btn" onclick="checkMCQ(${idx}, ${oIdx}, ${m.ans}, this)">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`).join("")}
+                  <div class="ai-sol-box" id="sol_${idx}">
+                    <div class="ai-sol-title">👨‍🏫 Rahul Bhaiya's Solution</div>
+                    <div>${m.sol || "Correct answer matches NCERT concept."}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+            ${filteredQs.length > 0 ? `<button class="submit-test-btn" onclick="showFinalAnalysis(${filteredQs.length})">📊 Submit Test & View Score Analysis</button>` : ""}
+            <div class="result-card" id="finalResultCard"></div>
+          </div>
+        `;
+      } else if (nav.activeTab === "notes") {
+        let notesHTML = "";
+        if (res.shortNotes) {
+          notesHTML += `
+            <div class="mat-card" style="margin-bottom: 18px; border-left: 5px solid #1e3a8a; background: #ffffff;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="color: #1e3a8a; font-size: 1.15rem;">📖 Sarvodya Science Academy — Quick Revision Notes</h3>
+                <button class="btn-print no-print" onclick="window.print()">🖨️ Save / Print as PDF</button>
+              </div>
+              <div style="line-height: 1.65; font-size: 0.94rem; color: #1e293b;">${res.shortNotes}</div>
+            </div>
+          `;
+        }
+        if (res.notes && res.notes.length > 0) {
+          notesHTML += `<div class="material-grid no-print">` + res.notes.map(n => `
+            <div class="mat-card">
+              <h3>${n.title}</h3>
+              <a href="${n.pdf}" target="_blank" onclick="recordActivity('${fullKey}_pdf')" class="btn-pdf">📄 Download / View Full PDF Notes</a>
+            </div>`).join("") + `</div>`;
+        }
+        html += notesHTML || `<div class="mat-card"><p>Is chapter ke Notes jald upload honge.</p></div>`;
+      }
+
+      area.innerHTML = html;
+    }
+
+    updateDashboardUI();
+    renderView();
+  </script>
+</body>
+</html>
+

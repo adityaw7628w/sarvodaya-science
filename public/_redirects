@@ -1,0 +1,3 @@
+/api/generate-mcq /.netlify/functions/generate-mcq 200!
+/api/generate-notes /.netlify/functions/generate-notes 200!
+/* /index.html 200

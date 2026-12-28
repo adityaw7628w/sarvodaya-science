@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile, study streak, activity tracker, and enrolled batches (PII strictly owner-only).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-\\s]*$" },
+        "preferredClass": { "type": "string", "enum": ["Class 8", "Class 9", "Class 10"] },
+        "streak": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+        "activeDates": { "type": "array" },
+        "completedItems": { "type": "array" },
+        "enrolledBatches": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredClass", "streak", "lastActiveDate", "activeDates", "completedItems", "enrolledBatches", "createdAt", "updatedAt"]
+    },
+    "BatchOrder": {
+      "title": "BatchOrder",
+      "description": "Batch purchase / payment record under a student's private subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchId": { "type": "string", "enum": ["tonic-batch", "english-crash-course"] },
+        "batchTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "card", "netbanking"] },
+        "referenceId": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-zA-Z0-9_\\-@\\.]+$" },
+        "status": { "type": "string", "enum": ["confirmed", "pending_verification"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "batchId", "batchTitle", "amount", "paymentMethod", "referenceId", "status", "createdAt"]
+    },
+    "SavedQuiz": {
+      "title": "SavedQuiz",
+      "description": "AI-generated CBSE MCQ & PYQ quiz saved by a student for revision.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grade": { "type": "string", "enum": ["Class 8", "Class 9", "Class 10"] },
+        "subject": { "type": "string", "enum": ["Science", "Mathematics", "Social Science", "Hindi", "English"] },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "questionType": { "type": "string", "enum": ["mixed", "normal", "assertion", "case", "pyq"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grade", "subject", "chapter", "questionType", "score", "totalQuestions", "questions", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Support or batch inquiry submitted from the Contact Us section.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "studentClass": { "type": "string", "enum": ["Class 8", "Class 9", "Class 10", "Parent / Other"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "studentClass", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile, streak, activity tracker, and enrolled batch IDs."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/BatchOrder" },
+      "description": "Private immutable batch enrollment and payment receipts."
+    },
+    "/users/{userId}/savedQuizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/SavedQuiz" },
+      "description": "Student's saved AI-generated MCQ and CBSE PYQ practice quizzes."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Student contact and batch support inquiries."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sarvodya Science Academy",
+  "description": "Premium CBSE Class 8, 9 & 10 learning platform with Science, Mathematics, Social Science, Hindi & English chapters, Tonic Batch (₹99), English Crash Course (₹199), payment checkout, student login, progress tracker, and AI-powered CBSE MCQ & PYQ generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,208 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'adityakumar0289001@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmailOpt(data) {
+      return !('email' in data) || (data.email is string && data.email.size() <= 120);
+    }
+
+    function isValidPhoneOpt(data) {
+      return !('phone' in data) || (data.phone is string && data.phone.size() <= 20 && data.phone.matches('^[0-9+\\-\\s]*$'));
+    }
+
+    // --- Entity Validators ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'preferredClass', 'streak', 'lastActiveDate',
+          'activeDates', 'completedItems', 'enrolledBatches', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'phone', 'preferredClass', 'streak',
+          'lastActiveDate', 'activeDates', 'completedItems', 'enrolledBatches',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidString(data.displayName, 1, 80)
+        && isValidEmailOpt(data)
+        && isValidPhoneOpt(data)
+        && data.preferredClass in ['Class 8', 'Class 9', 'Class 10']
+        && data.streak is int && data.streak >= 0 && data.streak <= 10000
+        && data.lastActiveDate is string && data.lastActiveDate.size() <= 10
+        && data.lastActiveDate.matches('^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+        && data.activeDates is list && data.activeDates.size() <= 366
+        && (data.activeDates.size() == 0 || data.activeDates[0] is string)
+        && data.completedItems is list && data.completedItems.size() <= 500
+        && (data.completedItems.size() == 0 || data.completedItems[0] is string)
+        && data.enrolledBatches is list && data.enrolledBatches.size() <= 20
+        && data.enrolledBatches.hasOnly(['tonic-batch', 'english-crash-course'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBatchOrder(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'batchId', 'batchTitle', 'amount', 'paymentMethod',
+          'referenceId', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'batchId', 'batchTitle', 'amount', 'paymentMethod',
+          'referenceId', 'status', 'createdAt'
+        ])
+        && data.userId == userId
+        && data.batchId in ['tonic-batch', 'english-crash-course']
+        && isValidString(data.batchTitle, 1, 80)
+        && (
+          (data.batchId == 'tonic-batch' && data.amount == 99) ||
+          (data.batchId == 'english-crash-course' && data.amount == 199)
+        )
+        && data.paymentMethod in ['upi', 'card', 'netbanking']
+        && isValidString(data.referenceId, 4, 48)
+        && data.referenceId.matches('^[a-zA-Z0-9_\\-@\\.]+$')
+        && data.status in ['confirmed', 'pending_verification']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSavedQuiz(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'grade', 'subject', 'chapter', 'questionType',
+          'score', 'totalQuestions', 'questions', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'grade', 'subject', 'chapter', 'questionType',
+          'score', 'totalQuestions', 'questions', 'createdAt'
+        ])
+        && data.userId == userId
+        && data.grade in ['Class 8', 'Class 9', 'Class 10']
+        && data.subject in ['Science', 'Mathematics', 'Social Science', 'Hindi', 'English']
+        && isValidString(data.chapter, 1, 160)
+        && data.questionType in ['mixed', 'normal', 'assertion', 'case', 'pyq']
+        && data.score is int && data.score >= 0 && data.score <= 25
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 25
+        && data.score <= data.totalQuestions
+        && data.questions is list && data.questions.size() >= 1 && data.questions.size() <= 20
+        && data.questions[0] is map
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['userId', 'name', 'phone', 'studentClass', 'message', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'name', 'phone', 'email', 'studentClass', 'message', 'createdAt'])
+        && data.userId == request.auth.uid
+        && isValidString(data.name, 1, 80)
+        && isValidString(data.phone, 7, 20)
+        && data.phone.matches('^[0-9+\\-\\s]+$')
+        && isValidEmailOpt(data)
+        && data.studentClass in ['Class 8', 'Class 9', 'Class 10', 'Parent / Other']
+        && isValidString(data.message, 5, 1000)
+        && data.createdAt is timestamp;
+    }
+
+    // --- /users/{userId} (PII strictly owner-only) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidUserProfile(incoming(), userId)
+        && isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'phone', 'preferredClass', 'streak',
+          'lastActiveDate', 'activeDates', 'completedItems', 'enrolledBatches', 'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+
+      // --- /users/{userId}/orders/{orderId} (Immutable receipts) ---
+      match /orders/{orderId} {
+        allow get: if isValidId(userId) && isValidId(orderId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isOwner(userId);
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(orderId)
+          && isOwner(userId)
+          && isValidBatchOrder(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isAdmin();
+        allow delete: if isAdmin();
+      }
+
+      // --- /users/{userId}/savedQuizzes/{quizId} ---
+      match /savedQuizzes/{quizId} {
+        allow get: if isValidId(userId) && isValidId(quizId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isOwner(userId);
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(quizId)
+          && isOwner(userId)
+          && isValidSavedQuiz(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidSavedQuiz(incoming(), userId)
+          && isVerified()
+          && isValidId(userId)
+          && isValidId(quizId)
+          && isOwner(userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['score']);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(quizId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // --- /inquiries/{inquiryId} ---
+    match /inquiries/{inquiryId} {
+      allow get, list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+  }
+}
